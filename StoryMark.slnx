@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/StoryMark.Language/StoryMark.Language.csproj" />
+    <Project Path="src/StoryMark.Platform/StoryMark.Platform.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/StoryMark.Language.Tests/StoryMark.Language.Tests.csproj" />
+  </Folder>
+</Solution>
