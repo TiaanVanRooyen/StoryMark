@@ -106,7 +106,7 @@ public class Lexer
         
     }
 
-    public IEnumerable<Token> Tokenize()
+    public List<Token> Tokenize()
     {
         List<Token> tokens = new List<Token>();
 
