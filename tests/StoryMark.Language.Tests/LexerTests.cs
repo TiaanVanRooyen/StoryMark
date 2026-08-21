@@ -254,7 +254,7 @@ public class LexerTests
     public void Test11()
     {
         //Arange
-        Lexer lexer = new Lexer("par{This paragraph has {b}bold and {u}bold underlined{u}{b} text.}");
+        Lexer lexer = new Lexer("par{This paragraph has {b}bold{b}, {b}{u}bold underlined{u}{b} and {i}italic{i} text.}");
         var testTokens = new List<Token>
         {
             new Token(TokenTypes.ParagraphMarker, null),
@@ -263,7 +263,14 @@ public class LexerTests
             new Token(TokenTypes.LeftBrace, null),
             new Token(TokenTypes.BoldFormatMarker, null),
             new Token(TokenTypes.RightBrace, null),
-            new Token(TokenTypes.Text, "bold and "),
+            new Token(TokenTypes.Text, "bold"),
+            new Token(TokenTypes.LeftBrace, null),
+            new Token(TokenTypes.BoldFormatMarker, null),
+            new Token(TokenTypes.RightBrace, null),
+            new Token(TokenTypes.Text, ", "),
+            new Token(TokenTypes.LeftBrace, null),
+            new Token(TokenTypes.BoldFormatMarker, null),
+            new Token(TokenTypes.RightBrace, null),
             new Token(TokenTypes.LeftBrace, null),
             new Token(TokenTypes.UnderlineFormatMarker, null),
             new Token(TokenTypes.RightBrace, null),
@@ -273,6 +280,14 @@ public class LexerTests
             new Token(TokenTypes.RightBrace, null),
             new Token(TokenTypes.LeftBrace, null),
             new Token(TokenTypes.BoldFormatMarker, null),
+            new Token(TokenTypes.RightBrace, null),
+            new Token(TokenTypes.Text, " and "),
+            new Token(TokenTypes.LeftBrace, null),
+            new Token(TokenTypes.ItalicFormatMarker, null),
+            new Token(TokenTypes.RightBrace, null),
+            new Token(TokenTypes.Text, "italic"),
+            new Token(TokenTypes.LeftBrace, null),
+            new Token(TokenTypes.ItalicFormatMarker, null),
             new Token(TokenTypes.RightBrace, null),
             new Token(TokenTypes.Text, " text."),
             new Token(TokenTypes.RightBrace, null),

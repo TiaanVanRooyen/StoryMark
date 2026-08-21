@@ -77,7 +77,7 @@ public class Lexer
             var tokenType = keywords.ContainsKey(identifier) ? keywords[identifier] : TokenTypes.InvalidIdentifier;
             return new Token(tokenType, null);
         }
-        else if (readingContent == true && (char.IsLetterOrDigit(CurrentChar()) || char.IsWhiteSpace(CurrentChar()))) //We are reading content
+        else if (readingContent == true && char.IsAscii(CurrentChar()) && CurrentChar() != '{' && CurrentChar() != '}') //We are reading content
         {
             string content = ReadContent();
 
@@ -101,6 +101,8 @@ public class Lexer
         }
         else
         {
+            //Safety net: we proceed to the next character so as to prevent an infinite loop.
+            Next();
             return new Token(TokenTypes.IllegalCharacter, null);
         }
         
