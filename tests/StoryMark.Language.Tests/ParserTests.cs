@@ -82,7 +82,7 @@ public class ParserTests
     public void Test4()
     {
         //Arange
-        Lexer lexer = new Lexer("H{This is a heading}\npAR{This is a {b}bold{b} {b}{i}bold italic{i}{b} and {u}underlined{u} paragraph.}");
+        Lexer lexer = new Lexer("H{This is a heading}\npAR{This is a {b}bold{b}, {b}{i}bold italic{i}{b} and {u}underlined{u} paragraph.}");
         var tokens = lexer.Tokenize();
         Parser parser = new Parser(tokens);
 
@@ -108,12 +108,38 @@ public class ParserTests
         Assert.Equal("This is a ", text1.Content);
         var boldText = Assert.IsType<TextNode>(Assert.Single(bold.children));
         Assert.Equal("bold", boldText.Content);
-        Assert.Equal(" ", text2.Content);
+        Assert.Equal(", ", text2.Content);
         var boldItalicText = Assert.IsType<TextNode>(Assert.Single(italic.children));
         Assert.Equal("bold italic", boldItalicText.Content);
         Assert.Equal(" and ", text3.Content);
         var underlinedText = Assert.IsType<TextNode>(Assert.Single(underlined.children));
         Assert.Equal("underlined", underlinedText.Content);
         Assert.Equal(" paragraph.", text4.Content);
+    }
+
+    [Fact]
+    public void Test5()
+    {
+        //Arrange
+        var lexer = new Lexer("h{Some {i}italic{i} title}\n\tpar{This is a simple paragraph.}");
+        var tokens = lexer.Tokenize();
+        var parser = new Parser(tokens);
+        
+        //Act
+        Document doc = parser.Parse();
+
+        //Assert
+        var header = Assert.IsType<HeaderNode>(doc.BlockNodes[0]);
+        var paragraph = Assert.IsType<ParagraphNode>(doc.BlockNodes[1]);
+        var paragraphText = Assert.IsType<TextNode>(Assert.Single(paragraph.Children));
+        var headerText1 = Assert.IsType<TextNode>(header.Children[0]);
+        var italicNode = Assert.IsType<ItalicNode>(header.Children[1]);
+        var headerText2 = Assert.IsType<TextNode>(header.Children[2]);
+        var italicText = Assert.IsType<TextNode>(Assert.Single(italicNode.children));
+
+        Assert.Equal("Some ", headerText1.Content);
+        Assert.Equal("italic", italicText.Content);
+        Assert.Equal(" title", headerText2.Content);
+        Assert.Equal("This is a simple paragraph.", paragraphText.Content);
     }
 } 
