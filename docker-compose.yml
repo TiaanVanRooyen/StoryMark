@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:18.0-alpine
+    container_name: storymark_db
+    environment:
+      POSTGRES_DB: storymark
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: storymark_web
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=db;Database=storymark;Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+volumes:
+    pgdata:
